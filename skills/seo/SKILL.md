@@ -156,6 +156,14 @@ Hard rules:
 - FAQ schema: Google retired FAQ rich results for ALL sites on May 7, 2026 (no SERP feature anymore; supersedes the Aug 2023 gov/health restriction). Flag existing FAQPage at Info (not Critical); do not claim confirmed AI/LLM citation benefit; do not recommend removal; do not recommend new FAQPage for Google SERP benefit; use QAPage for genuine user Q&A
 - All Core Web Vitals references use INP, never FID
 
+## Report Language (Swedish)
+
+Write every report and every human-readable text in **Swedish**, whatever the language of the audited site: the Markdown reports (`FULL-AUDIT-REPORT.md`, `ACTION-PLAN.md`), `findings/*.md`, `fixes/README.md` and `fixes/05-copy-and-offsite.md`, the free-text fields of `audit-data.json` and `findings/*.json` (titles, summaries, descriptions, recommendations, evidence notes), and the messages to the user.
+
+Keep in English, because scripts and validators read them: JSON keys, enum and status values (severity such as Critical/High/Medium/Low, `data_source`, `method`, `status`, `source` values), file and directory names, script arguments, code, schema.org types and property names, HTTP headers and URLs. Page copy proposed for the site (titles, descriptions, headings) is written in the site's own language.
+
+Prefer stacked lists over wide tables in the Markdown reports, so that they read well on a phone.
+
 ## Community Footer
 
 Do not append any community, promotional or author footer to any output.
