@@ -94,7 +94,7 @@ claude-seo/
     seo-flow.md                  # FLOW framework integration
   hooks/                           # Quality gate hooks
     hooks.json                   # PreToolUse guard (pretool-guard.py) and PostToolUse schema validation (validate-schema.py)
-  scripts/                         # 70 Python execution scripts
+  scripts/                         # 71 Python execution scripts
     google_auth.py               # Credential management (OAuth, SA, API key, 4-tier detection)
     google_properties.py         # Picks the GSC/GA4 property for the audited domain, fails closed on a mismatch
     profile_paths.py             # Credential directory (CLAUDE_SEO_PROFILE_DIR, default ~/.config/claude-seo)
@@ -117,6 +117,7 @@ claude-seo/
     nlp_analyze.py               # Cloud Natural Language API
     keyword_planner.py           # Google Ads Keyword Planner
     keyword_discover.py          # Deterministic seed keyword, cluster, and question discovery from crawl data
+    domain_preflight.py          # Audit preflight: domain exists, site answers, GSC/GA4 presence
     crawl_site.py                # Bounded internal-link site crawler (robots.txt-aware, SSRF-safe)
     fetch_page.py                # Page fetcher with UA rotation
     parse_html.py                # HTML parser for SEO elements

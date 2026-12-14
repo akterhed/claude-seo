@@ -18,7 +18,8 @@ Markdown templates for `FULL-AUDIT-REPORT.md` and `ACTION-PLAN.md`.
 
 ## Process
 
-1. **Stage 0: Fetch-once corpus sharing (`{domain}-audit/raw/`)**:
+0. **Preflight (always first)**: run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run domain_preflight.py <url> --json`. If `proceed` is false (`verdict` `domain_not_found`, `dns_error` or `unreachable`), stop: tell the user `message` (it names a resolving `www.` variant when there is one) and do not crawl, spawn subagents or write a report. When `proceed` is true, tell the user in one line whether the site is in Google Search Console and GA4 (`google.gsc.status` / `google.ga4.status`: `found`, `unverified`, `not_found`, `no_access`, `not_checked`), and spawn `seo-google` only when one of them is `found`.
+1. **Stage 0: Fetch-once corpus sharing (`{domain}-audit/raw/`)** (run the homepage render, robots/sitemap discovery and the crawl in parallel: they are independent):
    - Render the homepage once with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <url> --mode auto --output {domain}-audit/raw/homepage.html --json` and save the JSON response to `{domain}-audit/raw/homepage.json`.
    - Fetch `robots.txt` and run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run sitemap_discovery.py <url> --json`, saving outputs under `{domain}-audit/raw/`.
    - Crawl internal links (default `--max-pages 100`, ceiling `500`, `--max-depth 4`, `--timeout 15`, respecting robots.txt; pass `--max-pages 500` when a full 500-page ceiling is needed) with the bundled sequential bounded BFS crawler instead of writing ad-hoc throwaway crawlers: `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run crawl_site.py <url> --output {domain}-audit/raw/crawl-summary.json --json`. For a Shopify storefront whose host has a Crawler Access signature in `.shopify-env` (`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run shopify_env.py precheck <url>` reports `"mode": "signed"`), crawl with the seo-shopify extension (`extensions/shopify`) instead: uncapped, sitemap-complete, and its `summary.json` and `sample.json` replace the link crawl as subagent input.
@@ -211,7 +212,7 @@ drawing conclusions. A date overlap is a hypothesis, never proof of cause.
 
 | Scenario | Action |
 |----------|--------|
-| URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess site content. Suggest the user verify the URL and try again. |
+| URL unreachable (DNS failure, connection refused) | `domain_preflight.py` catches this before Stage 0: stop there. Report the error clearly. Do not guess site content. Suggest the user verify the URL and try again. |
 | robots.txt blocks crawling | Report which paths are blocked. Analyze only accessible pages and note the limitation in the report. |
 | Rate limiting (429 responses) | Back off and reduce concurrent requests. Report partial results with a note on which sections could not be completed. |
 | Timeout on large sites (500+ pages) | Cap the crawl at the timeout limit. Report findings for pages crawled and estimate total site scope. |
